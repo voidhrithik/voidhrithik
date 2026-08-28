@@ -22,7 +22,7 @@ A Behavior that matched but returned no actions was still letting the native eve
 
 **[Sanity Visual Editing](https://github.com/sanity-io/visual-editing)** · 62★
 
-Drag-and-drop reorder threw on any array item whose `_key` came out all digits, because the Content Source Map decoder read it as an array index instead of a key. It hits about half a percent of generated keys, so it looked random.
+Drag-and-drop reorder threw on any array item whose `_key` came out all digits, because the Content Source Map decoder read it as an array index instead of a key. Five lines and a test.
 &nbsp;&nbsp;→ [#3564](https://github.com/sanity-io/visual-editing/pull/3564)
 
 ---
@@ -35,7 +35,7 @@ Production Next.js and Sanity monorepo template. I wrote the CI, the Playwright 
 
 **[turbo-start-bigcommerce](https://github.com/robotostudio/turbo-start-bigcommerce)**
 
-Next.js 16 + Sanity + BigCommerce starter. Most of the work turned out to be failure modes rather than features: a failed catalog read rendering as an empty page, carts accepting writes from tabs that had gone stale, an unauthenticated cache-purge endpoint.
+Next.js 16 + Sanity + BigCommerce starter. I built it. A failed catalog read was rendering as an empty page, carts accepted writes from tabs that had fallen behind, and the cache-purge endpoint had no auth on it.
 
 ---
 
