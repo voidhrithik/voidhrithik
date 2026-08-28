@@ -8,21 +8,21 @@ Technical Lead at [Roboto Studio](https://github.com/robotostudio). I build full
 
 ## Shipped upstream
 
-Fixes merged into projects I don't own.
+Fixes merged into projects I don't own. The pattern, such as it is: try the fix the issue suggests, find out why it's wrong, ship the smaller one that isn't.
 
 **[Shelve](https://github.com/HugoRCD/shelve)** · 451★
 
-`push`, `pull`, `diff` and `sync` only ever touched the repo root. I rewrote them to walk every package in a monorepo: a new workspace resolver, all four commands reworked, six test files, and the docs to match. Both landed in v5.1.0, and Hugo [credited me by name in the release post](https://x.com/hugorcd/status/2089769973547987226).
+At a monorepo root, `pull` had no project of its own, so it fell back to the workspace name, created that project, pulled nothing into it, and reported success. I rewrote `push`, `pull`, `diff` and `sync` to run once per package. Three more bugs turned up on the way: root config was half-ignored, `autoCreateProject: false` was overridden by `--yes` (I made four junk projects on a live team before I spotted it), and thrown CLI errors never reached the JSON envelope. Shipped in v5.1.0, and Hugo [credited me by name in the release post](https://x.com/hugorcd/status/2089769973547987226).
 &nbsp;&nbsp;→ [#766](https://github.com/HugoRCD/shelve/pull/766) · [#765](https://github.com/HugoRCD/shelve/pull/765)
 
 **[Portable Text Editor](https://github.com/portabletext/editor)** · 269★
 
-A Behavior that matched but returned no actions was still letting the native event fire. The fix was one line. The regression test I wrote to prove it was 113.
+A Behavior that matched but returned no actions still let the native event fire. I tried the fix the issue proposed first: it closes the reported case and breaks `forward`, because once the loop has exited, false-because-forward and false-because-nothing-ran are the same value. The real fix claims the event the moment the guard matches, which is one line. I flagged the one behaviour change it introduces, an action set that throws now prevents where main didn't, as a judgement call rather than leaving the maintainer to find it.
 &nbsp;&nbsp;→ [#3027](https://github.com/portabletext/editor/pull/3027)
 
 **[Sanity Visual Editing](https://github.com/sanity-io/visual-editing)** · 62★
 
-Drag-and-drop reorder threw on any array item whose `_key` came out all digits, because the Content Source Map decoder read it as an array index instead of a key. Five lines and a test.
+Reordering an array item threw whenever its `_key` came out all digits. The encode side writes an index and a `_key` identically, so `urlStringToPath` has to break the tie, and its index regex matched any run of digits and got tested first. Bounding that quantifier to nine digits sends anything longer down the key branch, which covers every 12-character `randomKey`. A short hand-authored key stays ambiguous, and no magnitude rule fixes it, so I said so instead of implying the fix was total.
 &nbsp;&nbsp;→ [#3564](https://github.com/sanity-io/visual-editing/pull/3564)
 
 ---
@@ -31,11 +31,11 @@ Drag-and-drop reorder threw on any array item whose `_key` came out all digits, 
 
 **[turbo-start-sanity](https://github.com/robotostudio/turbo-start-sanity)** · 172★ · 58 forks
 
-Production Next.js and Sanity monorepo template. I wrote the CI, the Playwright E2E suite, and the ReDoS fix in slug handling. 67 of its merged PRs are mine.
+Active maintainer of this Next.js and Sanity monorepo template. I wrote the CI, the Playwright E2E suite, and the ReDoS fix in slug handling.
 
 **[turbo-start-bigcommerce](https://github.com/robotostudio/turbo-start-bigcommerce)**
 
-Next.js 16 + Sanity + BigCommerce starter. I built it. A failed catalog read was rendering as an empty page, carts accepted writes from tabs that had fallen behind, and the cache-purge endpoint had no auth on it.
+Next.js 16 + Sanity + BigCommerce starter, most of it mine. The work I'd point at is the failure modes: ten paths where a failed read rendered as a healthy page saying something untrue, a cart write refused from a tab that had fallen behind, checkout unwedged from a `settle()` that was waiting on a read which writes nothing, and a revalidation endpoint that would otherwise have served build-time content forever.
 
 ---
 
